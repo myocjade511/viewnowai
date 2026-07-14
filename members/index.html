@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ViewNowAI Dashboard — Member Area</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0c0c0c;color:#fff;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #1a1a1a;background:#0c0c0c;position:sticky;top:0;z-index:100}
+.logo-mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:900;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.logo-text{display:flex;flex-direction:column}
+.logo-top{font-size:.8rem;font-weight:800;color:#fff}
+.logo-bottom{font-size:.55rem;font-weight:600;color:#7c3aed;text-transform:uppercase}
+.nav-links{display:flex;gap:16px;list-style:none}
+.nav-links a{color:#737373;text-decoration:none;font-size:.8rem;transition:color .3s}
+.nav-links a:hover{color:#fff}
+.container{max-width:800px;margin:0 auto;padding:0 24px;flex:1}
+.dashboard-header{padding:40px 24px 24px}
+.dashboard-header h1{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+.dashboard-header p{color:#737373;font-size:.875rem;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:32px}
+.stat-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:20px;text-align:center}
+.stat-card .num{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-card .label{font-size:.75rem;color:#737373;margin-top:4px}
+.welcome-video{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:28px;text-align:center;margin-bottom:32px}
+.welcome-video .play-btn{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.5rem;cursor:pointer;transition:all .3s}
+.welcome-video .play-btn:hover{transform:scale(1.05)}
+.welcome-video h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.welcome-video p{font-size:.8rem;color:#737373}
+.module-group{margin-bottom:40px}
+.module-group h2{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#a3a3a3}
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.module-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:20px;cursor:pointer;transition:all .3s;text-decoration:none;color:#fff;display:block}
+.module-card:hover{border-color:#7c3aed;transform:translateY(-2px)}
+.module-card .icon{font-size:1.5rem;margin-bottom:10px}
+.module-card h4{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.module-card p{font-size:.775rem;color:#737373;line-height:1.4}
+.support-section{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:24px;margin-bottom:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.support-section h3{font-size:.95rem;font-weight:600}
+.support-section p{font-size:.8rem;color:#737373}
+.support-section a{padding:10px 20px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:8px;font-size:.8125rem;font-weight:600;text-decoration:none;transition:all .3s}
+.support-section a:hover{transform:translateY(-1px)}
+footer{padding:32px 24px;text-align:center;border-top:1px solid #1a1a1a;margin-top:auto}
+footer p{color:#525252;font-size:.75rem}
+@media(max-width:480px){.nav-links{display:none}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav><a href="/" class="logo-mark"><div class="logo-icon">V</div><div class="logo-text"><span class="logo-top">ViewNowAI</span><span class="logo-bottom">AI Content for Realtors</span></div></a>
+<ul class="nav-links"><li><a href="/members">Dashboard</a></li><li><a href="/members">Tools</a></li><li><a href="/members">Support</a></li></ul></nav>
+
+<div class="dashboard-header container">
+<h1>Welcome back 👋</h1>
+<p>Your AI content engine is running. Generate content for any listing in 30 seconds.</p>
+<div class="stats">
+<div class="stat-card"><div class="num">14</div><div class="label">Properties This Month</div></div>
+<div class="stat-card"><div class="num">83</div><div class="label">Pieces Generated</div></div>
+<div class="stat-card"><div class="num">37</div><div class="label">Hours Saved</div></div>
+<div class="stat-card"><div class="num">Pro</div><div class="label">Your Plan</div></div>
+</div>
+
+<div class="welcome-video">
+<div class="play-btn">▶</div>
+<h3>Quick Start: Your First Property Brief</h3>
+<p>2-minute walkthrough. Watch this first if you're new.</p>
+</div>
+
+<div class="module-group">
+<h2>⚡ Generate Content</h2>
+<div class="modules-grid">
+<a href="/generate" class="module-card"><div class="icon">➕</div><h4>New Property Brief</h4><p>Enter details → get content for every platform. Takes 30 seconds.</p></div>
+<a href="/members" class="module-card"><div class="icon">📂</div><h4>My Property Briefs</h4><p>Access all your saved listings and generated content.</p></div>
+<a href="/members" class="module-card"><div class="icon">🔄</div><h4>Bulk Generate</h4><p>Generate content for multiple properties at once. Team feature.</p></div>
+</div>
+</div>
+
+<div class="module-group">
+<h2>🎨 Brand & Settings</h2>
+<div class="modules-grid">
+<a href="/members" class="module-card"><div class="icon">🎨</div><h4>Brand Voice</h4><p>Set your tone, style, and signature phrases. All content matches your voice.</p></div>
+<a href="/members" class="module-card"><div class="icon">🏷️</div><h4>Hashtag Sets</h4><p>Save custom hashtag groups for different property types.</p></div>
+<a href="/members" class="module-card"><div class="icon">📐</div><h4>Content Templates</h4><p>Customize platform-specific templates for consistent output.</p></div>
+</div>
+</div>
+
+<div class="module-group">
+<h2>🎁 Bonuses & Extras</h2>
+<div class="modules-grid">
+<a href="/members" class="module-card"><div class="icon">📖</div><h4>Swipe File</h4><p>Real listing descriptions that worked. Steal the structure, make it yours.</p></div>
+<a href="/members" class="module-card"><div class="icon">📅</div><h4>Content Calendar</h4><p>Plan a month of real estate content in 10 minutes. Done-for-you ideas.</p></div>
+<a href="/members" class="module-card"><div class="icon">📞</div><h4>Objection Handlers</h4><p>Pre-written responses to common seller and buyer objections. Copy and use.</p></div>
+</div>
+</div>
+
+<div class="support-section">
+<div><h3>Need help?</h3><p>Email us and we'll respond within 2 hours during business hours.</p></div>
+<a href="mailto:support@viewnowai.com">Contact Support →</a>
+</div>
+</div>
+
+<footer><p>ViewNowAI &copy; 2026 — AI Content Engine for Realtors</p></footer>
+</body>
+</html>
