@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViewNowAI — AI Content Engine for Realtors</title>
+<meta name="description" content="Turn property details into ready-to-post content across every platform in under 30 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0c0c0c;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;border-bottom:1px solid #1a1a1a;position:sticky;top:0;background:#0c0c0c;z-index:100}
+.logo-mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:1.1rem;font-weight:900;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-text{display:flex;flex-direction:column}
+.logo-top{font-size:.95rem;font-weight:900;color:#fff;letter-spacing:.03em;line-height:1.1}
+.logo-bottom{font-size:.65rem;font-weight:600;color:#7c3aed;letter-spacing:.06em;text-transform:uppercase}
+.nav-links{display:flex;gap:24px;align-items:center;list-style:none}
+.nav-links a{color:#a3a3a3;text-decoration:none;font-size:.875rem;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:#fff}
+.hero{padding:100px 32px 80px;text-align:center;max-width:720px;margin:0 auto}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7c3aed;margin-bottom:24px}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;line-height:1.1;margin-bottom:24px;letter-spacing:-.03em}
+.hero h1 .highlight{background:linear-gradient(135deg,#2563eb,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.125rem;color:#737373;line-height:1.7;margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto}
+.cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:10px;font-size:.9375rem;font-weight:600;text-decoration:none;transition:all .3s;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.25)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;background:transparent;color:#fff;border:1.5px solid #2a2a2a;border-radius:10px;font-size:.9375rem;font-weight:600;text-decoration:none;transition:all .3s}
+.btn-secondary:hover{border-color:#7c3aed;color:#7c3aed}
+.features{padding:80px 32px;background:#111}
+.features-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.feature-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:32px;transition:all .3s}
+.feature-card:hover{border-color:#7c3aed;transform:translateY(-4px)}
+.feature-card .icon{font-size:2rem;margin-bottom:16px}
+.feature-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.feature-card p{font-size:.875rem;color:#737373;line-height:1.6}
+footer{padding:48px 32px;text-align:center;border-top:1px solid #1a1a1a}
+footer p{color:#525252;font-size:.8125rem}
+</style>
+</head>
+<body>
+<nav>
+<a href="/" class="logo-mark">
+<div class="logo-icon">V</div>
+<div class="logo-text">
+<span class="logo-top">ViewNowAI</span>
+<span class="logo-bottom">AI Content for Realtors</span>
+</div>
+</a>
+<ul class="nav-links">
+<li><a href="#features">Features</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="/login">Sign In</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<p class="eyebrow">Real Estate Content — Instant</p>
+<h1>Turn property details into <span class="highlight">ready-to-post content</span> in 30 seconds.</h1>
+<p>Listing descriptions. Social posts. Email campaigns. CMA summaries. One brief. Every platform. No more staring at a blank page.</p>
+<div class="cta-group">
+<a href="/signup" class="btn-primary">Start Free Trial →</a>
+<a href="#features" class="btn-secondary">See How It Works</a>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="features-grid">
+<div class="feature-card">
+<div class="icon">🏠</div>
+<h3>Listing Descriptions</h3>
+<p>Turn bullet points into compelling MLS descriptions that highlight every selling point. Multiple tones: luxury, cozy, modern, investment.</p>
+</div>
+<div class="feature-card">
+<div class="icon">📱</div>
+<h3>Social Media Posts</h3>
+<p>Generate Instagram captions, Facebook posts, and TikTok scripts tailored to each property. Hashtags included. Ready to post.</p>
+</div>
+<div class="feature-card">
+<div class="icon">📧</div>
+<h3>Email Campaigns</h3>
+<p>Write open rates that actually get opened. Just-opened, price drops, open houses, and market updates — all from one property brief.</p>
+</div>
+<div class="feature-card">
+<div class="icon">📊</div>
+<h3>CMA Summaries</h3>
+<p>Transform comparable data into client-ready market analysis summaries. Impress sellers without the spreadsheet headache.</p>
+</div>
+<div class="feature-card">
+<div class="icon">🎯</div>
+<h3>Open House Content</h3>
+<p>Flyers, social reminders, neighborhood highlights, and follow-up sequences. Everything you need to fill your open house.</p>
+</div>
+<div class="feature-card">
+<div class="icon">⚡</div>
+<h3>AI That Knows Real Estate</h3>
+<p>Trained on thousands of high-performing listings. Understands square footage, lot size, school districts, and comps — no realtor jargon needed.</p>
+</div>
+</div>
+</section>
+
+<footer><p>ViewNowAI &copy; 2026 — AI Content Engine for Realtors</p></footer>
+</body>
+</html>
