@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Property Content Generator — ViewNowAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0c0c0c;color:#fff;line-height:1.6;min-height:100vh}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #1a1a1a;background:#0c0c0c;position:sticky;top:0;z-index:100}
+.logo-mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:900;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.logo-text{display:flex;flex-direction:column}
+.logo-top{font-size:.8rem;font-weight:800;color:#fff}
+.logo-bottom{font-size:.55rem;font-weight:600;color:#7c3aed;text-transform:uppercase}
+.container{max-width:800px;margin:0 auto;padding:0 24px}
+.page-header{padding:32px 24px 24px}
+.page-header h1{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+.page-header p{color:#737373;font-size:.875rem}
+.form-section{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:32px;margin-bottom:24px}
+.form-section h2{font-size:1.1rem;font-weight:700;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+label{display:block;font-size:.8rem;font-weight:600;color:#a3a3a3;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+input,textarea,select{width:100%;padding:11px 14px;background:#0c0c0c;border:1.5px solid #2a2a2a;border-radius:8px;color:#fff;font-size:.875rem;font-family:'Inter',sans-serif;transition:border-color .3s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#7c3aed}
+textarea{min-height:100px;resize:vertical}
+select option{background:#1a1a1a}
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:16px}
+.platform-chip{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0c0c0c;border:1.5px solid #2a2a2a;border-radius:8px;cursor:pointer;transition:all .25s;font-size:.8rem;font-weight:500}
+.platform-chip.selected{border-color:#7c3aed;background:rgba(124,58,237,.1)}
+.platform-chip input{display:none}
+.btn-generate{width:100%;padding:16px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;margin-top:8px}
+.btn-generate:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,.25)}
+.btn-generate:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.output-section{display:none;margin-bottom:40px}
+.output-section.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.output-tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.output-tab{padding:10px 18px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#737373;cursor:pointer;font-size:.8rem;font-weight:600;transition:all .25s}
+.output-tab.active{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+.output-tab:hover:not(.active){border-color:#7c3aed;color:#fff}
+.output-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:24px;display:none}
+.output-card.active{display:block}
+.output-card h3{font-size:.9rem;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.copy-btn{padding:6px 14px;background:transparent;border:1.5px solid #2a2a2a;border-radius:6px;color:#a3a3a3;font-size:.75rem;font-weight:600;cursor:pointer;transition:all .25s}
+.copy-btn:hover{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.copy-btn.copied{background:#22c55e;border-color:#22c55e;color:#fff}
+.content-body{color:#d4d4d4;font-size:.875rem;line-height:1.7;white-space:pre-wrap}
+.content-body .hashtags{color:#7c3aed}
+footer{padding:32px 24px;text-align:center;border-top:1px solid #1a1a1a;margin-top:40px}
+footer p{color:#525252;font-size:.75rem}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr}.platform-grid{grid-template-columns:1fr 1fr}nav{padding:14px 16px}}
+</style>
+</head>
+<body>
+<nav><a href="/" class="logo-mark"><div class="logo-icon">V</div><div class="logo-text"><span class="logo-top">ViewNowAI</span><span class="logo-bottom">AI Content for Realtors</span></div></a></nav>
+<div class="page-header container"><h1>🏠 Property Content Generator</h1><p>Enter listing details, pick your platforms, get content in 30 seconds.</p></div>
+<div class="container">
+<div class="form-section">
+<h2>Property Details</h2>
+<div class="form-grid">
+<div class="full"><label>Street Address</label><input type="text" id="address" placeholder="123 Main St, Anytown, ST 12345"></div>
+<div><label>Bedrooms</label><input type="number" id="beds" placeholder="3"></div>
+<div><label>Bathrooms</label><input type="number" id="baths" placeholder="2"></div>
+<div><label>Square Footage</label><input type="text" id="sqft" placeholder="1,800 sq ft"></div>
+<div><label>Lot Size</label><input type="text" id="lot" placeholder="0.25 acres"></div>
+<div class="full"><label>Key Features (comma separated)</label><textarea id="features" placeholder="Updated kitchen, hardwood floors, granite countertops, fenced backyard, 2-car garage, finished basement, new roof 2024, walk-in closets, stainless steel appliances, deck"></textarea></div>
+<div class="full"><label>Property Description / Notes</label><textarea id="notes" placeholder="Charming 3-bedroom colonial in sought-after Oakwood neighborhood. Minutes from downtown, top-rated schools, parks, and shopping. Move-in ready with recent updates throughout. Perfect for growing families."></textarea></div>
+<div><label>Price</label><input type="text" id="price" placeholder="$425,000"></div>
+<div><label>Tone</label><select id="tone"><option value="warm">Warm & Inviting</option><option value="luxury">Luxury</option><option value="modern">Modern & Sleek</option><option value="investment">Investment / ROI</option><option value="direct">Direct & Professional</option></select></div>
+</div>
+</div>
+
+<div class="form-section">
+<h2>Select Platforms</h2>
+<div class="platform-grid" id="platformGrid">
+<div class="platform-chip selected"><input type="checkbox" value="mls" checked><span>🏠 MLS</span></div>
+<div class="platform-chip selected"><input type="checkbox" value="instagram" checked><span>📸 Instagram</span></div>
+<div class="platform-chip selected"><input type="checkbox" value="facebook" checked><span>👥 Facebook</span></div>
+<div class="platform-chip"><input type="checkbox" value="email"><span>📧 Email</span></div>
+<div class="platform-chip"><input type="checkbox" value="flyer"><span>📄 Flyer</span></div>
+<div class="platform-chip"><input type="checkbox" value="cma"><span>📊 CMA</span></div>
+</div>
+<button class="btn-generate" id="generateBtn" onclick="generateContent()">✨ Generate Content</button>
+</div>
+
+<div class="output-section" id="outputSection">
+<div class="output-tabs" id="outputTabs"></div>
+<div id="outputCards"></div>
+</div>
+</div>
+
+<footer><p>ViewNowAI &copy; 2026 — AI Content Engine for Realtors</p></footer>
+
+<script>
+// Platform chip toggle
+document.querySelectorAll('.platform-chip').forEach(chip => {
+chip.addEventListener('click', function(){this.classList.toggle('selected');const cb=this.querySelector('input');cb.checked=!cb.checked;});
+});
+
+const toneTemplates = {
+warm:{adj:['charming','inviting','comfortable','welcoming','cozy'],style:'friendly and warm'},
+luxury:{adj:['exquisite','stunning','prestigious','sophisticated','elegant'],style:'upscale and refined'},
+modern:{adj:['sleek','contemporary','stylish','clean','sophisticated'],style:'modern and minimal'},
+investment:{adj:['smart','profitable','high-potential','valuable','strategic'],style:'data-driven and ROI-focused'},
+direct:{adj:['excellent','great','outstanding','solid','well-maintained'],style:'professional and direct'}
+};
+
+function generateListing() {
+const address=document.getElementById('address').value||'this beautiful property';
+const beds=document.getElementById('beds').value||'3';
+const baths=document.getElementById('baths').value||'2';
+const sqft=document.getElementById('sqft').value||'1,800 sq ft';
+const lot=document.getElementById('lot').value||'';
+const features=document.getElementById('features').value||'updated throughout';
+const notes=document.getElementById('notes').value||'Well-maintained home in great location.';
+const price=document.getElementById('price').value||'call for pricing';
+const tone=document.getElementById('tone').value;
+const t=toneTemplates[tone]||toneTemplates.warm;
+const fList=features.split(',').map(f=>f.trim()).filter(Boolean);
+const topF=fList.slice(0,5);
+const nList=notes.split('.').map(s=>s.trim()).filter(Boolean);
+return{address,beds,baths,sqft,lot,features:fList,notes:nList,price,tone:t,topF};
+}
+
+function generateContent() {
+const d=generateListing();
+const selected=Array.from(document.querySelectorAll('.platform-chip.selected')).map(c=>c.querySelector('input').value);
+
+const content={};
+if(selected.includes('mls')){
+content.mls={
+title:'MLS Description',
+body:`${d.address.charAt(0).toUpperCase()+d.address.slice(1)} — ${d.tone.adj[0].charAt(0).toUpperCase()+d.tone.adj[0].slice(1)} ${d.tone.adj[1]} ${d.beds}-Bedroom ${d.tone.style.includes('friendly')?'Home':d.tone.style.includes('upscale')?'Estate':d.tone.style.includes('modern')?'Residence':d.tone.style.includes('data')?'Opportunity':'Property'}
+
+${d.notes[0]||'Welcome to this beautifully maintained home.'} This ${d.beds}-bedroom, ${d.baths}-bathroom gem offers ${d.sqft} of thoughtfully designed living space${d.lot?', situated on '+d.lot:''}.
+
+${d.topF.slice(0,3).map((f,i)=>`✓ ${f.charAt(0).toUpperCase()+f.slice(1)}`).join('\n')}
+
+${d.notes.length>1?d.notes.slice(1,3).join('. ')+'.':''}
+
+Located in a sought-after neighborhood with easy access to shopping, dining, parks, and top-rated schools. This home won't last long.
+
+Offered at ${d.price}. Schedule your private showing today.`
+};
+}
+
+if(selected.includes('instagram')){
+content.instagram={
+title:'Instagram Caption',
+body:`✨ JUST LISTED | ${d.address}
+
+${d.notes[0]||'Welcome home!'} This ${d.beds}BR/${d.baths}BA stunner has everything you've been looking for:
+
+${d.topF.slice(0,4).map(f=>`🏠 ${f.charAt(0).toUpperCase()+f.slice(1)}`).join('\n')}
+
+${d.sqft} of living space in a prime location.
+
+📲 Tap the link in bio to schedule a showing.
+
+#JustListed #${d.address.split(',')[0].replace(/\s/g,'')||'NewListing'} #RealEstate #HomeForSale #${d.tone.adj[0].charAt(0).toUpperCase()+d.tone.adj[0].slice(1)}Home #DreamHome #MoveInReady #HouseHunting #FirstTimeHomeBuyer #RealEstateAgent`
+};
+}
+
+if(selected.includes('facebook')){
+content.facebook={
+title:'Facebook Post',
+body:`🏠 JUST LISTED: ${d.address}
+
+This ${d.beds}-bedroom, ${d.baths}-bathroom beauty is now available! Nestled in a fantastic neighborhood with top-rated schools, parks, and shopping just minutes away.
+
+What you'll love:
+${d.topF.slice(0,5).map(f=>`✅ ${f.charAt(0).toUpperCase()+f.slice(1)}`).join('\n')}
+
+${d.sqft} of comfortable living space.
+
+Offered at ${price}.
+
+Want to see it in person? Send me a DM or comment below and I'll get you scheduled. First showings available this weekend! 👇
+
+#JustListed #RealEstate #HomeForSale #${d.tone.adj[0].charAt(0).toUpperCase()+d.tone.adj[0].slice(1)}`
+};
+}
+
+if(selected.includes('email')){
+const sj=parseInt(d.beds)>=4?'Stunning':'Charming';
+content.email={
+title:'Email Campaign',
+body:`Subject: ${sj} ${d.beds}-Bedroom Just Hit the Market — ${d.address.split(',')[0]}
+
+Preview: Schedule your showing today.
+
+Hi {{FirstName}},
+
+I wanted to be the first to let you know about a new listing that just came on the market:
+
+${d.address}
+${d.beds} bedrooms | ${d.baths} bathrooms | ${d.sqft}
+
+${d.notes[0]||'This home has been beautifully maintained and is ready for its new owners.'}
+
+Highlights include:
+${d.topF.slice(0,5).map(f=>`• ${f.charAt(0).toUpperCase()+f.slice(1)}`).join('\n')}
+
+Offered at ${price}.
+
+Homes in this neighborhood typically don't last more than 2-3 weeks. If you've been waiting for the right property to come along, this could be it.
+
+Reply to this email to schedule a private showing.
+
+Best,
+[Your Name]
+[Your Brokerage]
+
+P.S. Not the right fit? Let me know what you're looking for and I'll send you listings that match.`
+};
+}
+
+if(selected.includes('flyer')){
+content.flyer={
+title:'Open House Flyer',
+body:`🏠 OPEN HOUSE
+
+${d.address}
+
+📅 [Date] | ⏰ [Time]
+
+${d.beds} Bed  |  ${d.baths} Bath  |  ${d.sqft}
+
+${d.topF.slice(0,4).map(f=>`• ${f.charAt(0).toUpperCase()+f.slice(1)}`).join('\n')}
+
+Offered at: ${price}
+
+Presented by:
+[Your Name] | [Your Brokerage]
+[Phone Number]
+`
+};
+}
+
+if(selected.includes('cma')){
+content.cma={
+title:'CMA Summary',
+body:`COMPARATIVE MARKET ANALYSIS
+
+Property: ${d.address}
+
+SUMMARY
+This ${d.beds}-bedroom, ${d.baths}-bathroom property offers ${d.sqft} of living space${d.lot?` on a ${d.lot} lot`:''}.
+
+KEY FEATURES
+${d.topF.slice(0,5).map(f=>`• ${f.charAt(0).toUpperCase()+f.slice(1)}`).join('\n')}
+
+MARKET POSITION
+Listed at ${price}, this property is competitively positioned within the current market. Similar properties in the area have been selling within [X] days on average.
+
+RECOMMENDATION
+Based on comparable sales and current market conditions, this pricing strategy positions the property well for a timely sale at optimal value.
+
+Prepared for: [Client Name]
+Prepared by: [Your Name], [Your Brokerage]`
+};
+}
+
+renderOutput(content);
+}
+
+function renderOutput(content){
+const keys=Object.keys(content);
+const tabs=document.getElementById('outputTabs');
+const cards=document.getElementById('outputCards');
+tabs.innerHTML='';
+cards.innerHTML='';
+const icons={mls:'🏠',instagram:'📸',facebook:'👥',email:'📧',flyer:'📄',cma:'📊'};
+keys.forEach((k,i)=>{
+const tab=document.createElement('div');
+tab.className='tab'+(i===0?' active':'');
+tab.textContent=icons[k]+' '+content[k].title;
+tab.onclick=()=>{document.querySelectorAll('.output-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');document.querySelectorAll('.output-card').forEach(c=>c.classList.remove('active'));document.getElementById('card-'+k).classList.add('active');tabs.scrollIntoView({behavior:'smooth',block:'start'})};
+tabs.appendChild(tab);
+
+const card=document.createElement('div');
+card.id='card-'+k;
+card.className='output-card'+(i===0?' active':'');
+let copyText='Copied!';
+card.innerHTML=`<h3>${icons[k]} ${content[k].title} <button class="copy-btn" onclick="copyContent(this,'card-${k}')" data-copying="Copy">Copy</button></h3><div class="content-body">${content[k].body.replace(/\n/g,'<br>')}</div>`;
+cards.appendChild(card);
+});
+document.getElementById('outputSection').classList.add('active');
+document.getElementById('outputSection').scrollIntoView({behavior:'smooth'});
+}
+
+function copyContent(btn,cardId){
+const card=document.getElementById(cardId);
+const text=card.querySelector('.content-body').innerText||card.querySelector('.content-body').textContent;
+navigator.clipboard.writeText(text).then(()=>{btn.textContent='✓ Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);}).catch(()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);btn.textContent='✓ Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Content Calendar — ViewNowAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#0c0c0c;color:#fff;line-height:1.6}nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #1a1a1a;background:#0c0c0c;position:sticky;top:0;z-index:100}.logo-mark{display:flex;align-items:center;gap:10px;text-decoration:none}.logo-icon{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:900;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem}.logo-text{display:flex;flex-direction:column}.logo-top{font-size:.8rem;font-weight:800;color:#fff}.logo-bottom{font-size:.55rem;font-weight:600;color:#7c3aed;text-transform:uppercase}.container{max-width:900px;margin:0 auto;padding:0 24px}.page-header{padding:32px 24px 24px}.page-header h1{font-size:1.5rem;font-weight:800;margin-bottom:4px}.page-header p{color:#737373;font-size:.875rem}.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:32px}.day-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;padding:12px;min-height:120px;text-align:center;transition:all .3s;cursor:pointer}.day-card:hover{border-color:#7c3aed;transform:translateY(-2px)}.day-card .day{font-size:.65rem;color:#525252;text-transform:uppercase;font-weight:600;margin-bottom:4px}.day-card .date{font-size:.75rem;font-weight:700;margin-bottom:6px}.day-card .content-preview{font-size:.65rem;color:#a3a3a3;line-height:1.3}.day-card .platform-icons{font-size:.7rem;margin-top:6px;letter-spacing:2px}.day-card.today{border-color:#7c3aed;background:rgba(124,58,237,.08)}.day-card .hint{font-size:.6rem;color:#7c3aed;font-weight:600;margin-top:auto}.idea-section{padding:24px 0 40px}.idea-section h2{font-size:1.1rem;font-weight:700;margin-bottom:16px}.idea-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.idea-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;padding:16px;transition:all .3s}.idea-card:hover{border-color:#7c3aed}.idea-card .cat{font-size:.65rem;font-weight:600;color:#7c3aed;text-transform:uppercase;margin-bottom:6px}.idea-card h3{font-size:.85rem;font-weight:600;margin-bottom:6px}.idea-card p{font-size:.75rem;color:#737373;line-height:1.4}footer{padding:32px 24px;text-align:center;border-top:1px solid #1a1a1a;margin-top:40px}footer p{color:#525252;font-size:.75rem}@media(max-width:768px){.week-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<nav><a href="/" class="logo-mark"><div class="logo-icon">V</div><div class="logo-text"><span class="logo-top">ViewNowAI</span><span class="logo-bottom">AI Content for Realtors</span></div></a></nav>
+<div class="page-header container"><h1>📅 Real Estate Content Calendar</h1><p>Plan a month of content in 10 minutes. Done-for-you post ideas for every day.</p></div>
+<div class="container">
+<div class="week-grid" id="calendarGrid"></div>
+
+<div class="idea-section">
+<h2>💡 Post Idea Generator</h2>
+<p style="color:#737373;font-size:.85rem;margin-bottom:20px">Need inspiration? Pick a category and get 5 ready-to-use post ideas.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+<button class="tab" onclick="showIdeas('listing')" style="padding:10px 18px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#a3a3a3;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .3s">🏠 Listing Posts</button>
+<button class="tab" onclick="showIdeas('market')" style="padding:10px 18px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#a3a3a3;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .3s">📊 Market Intel</button>
+<button class="tab" onclick="showIdeas('lifestyle')" style="padding:10px 18px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#a3a3a3;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .3s">🌳 Lifestyle</button>
+<button class="tab" onclick="showIdeas('seller')" style="padding:10px 18px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#a3a3a3;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .3s">🎯 Seller Tips</button>
+<button class="tab" onclick="showIdeas('community')" style="padding:10px 18px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#a3a3a3;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .3s">🤝 Community</button>
+</div>
+<div id="ideasContainer"><p style="color:#525252;font-size:.875rem">Click a category above to generate post ideas.</p></div>
+</div>
+</div>
+<footer><p>ViewNowAI &copy; 2026 — AI Content Engine for Realtors</p></footer>
+<script>
+const weekDays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const d=new Date();
+const year=d.getFullYear();
+const month=d.getMonth();
+const today=d.getDate();
+const firstDay=new Date(year,month,1).getDay();
+const daysInMonth=new Date(year,month+1,0).getDate();
+
+const contentIdeas={
+listing:['Just listed alert with price + 3 best features','Price drop announcement ("Motivated seller, bring offers!")','Open house countdown (48 hours)','Solds in the neighborhood showcase','Virtual tour walkthrough (1-minute reel)','Client testimonial after closing','Coming soon teaser (no price, build buzz)','Neighborhood highlights near a listing'],
+market:['Market update: average days on market','Interest rate impact on buying power','Rent vs. buy calculator results for your area','Price per square foot trends (6-month)','Most affordable neighborhoods in your city','Inventory update: how many homes available','Buyer demand index for your market','Year-over-year appreciation by zip code'],
+lifestyle:['Morning routine in your favorite neighborhood','Local coffee shop spotlight','Farmers market weekend guide','Best hiking trails within 20 minutes','Date night recommendations from locals','Pet-friendly spots in town','School district highlights with rankings','Seasonal home maintenance checklist'],
+seller:['3 things every seller should fix before listing','Staging tips that increase offers','Why curb appeal matters (with examples)','Best time of year to list in your market','CMA walkthrough explained','What buyers really notice in a showing','Pricing strategy: start high vs. price to sell','Hidden costs sellers don\'t expect'],
+community:['Local business spotlight (tag them!)','Charity event you\'re supporting this month','Neighborhood block party photos','Local high school sports shoutout','City council updates that affect homeowners','Farmer\'s market vendor interviews','Park renovation updates','Volunteer day with your team']
+};
+
+function buildCalendar(){
+const grid=document.getElementById('calendarGrid');
+grid.innerHTML='';
+const d=new Date();
+d.setDate(1);
+d.setMonth(month);
+for(let i=0;i<firstDay;i++){
+const empty=document.createElement('div');grid.appendChild(empty);
+}
+for(let day=1;day<=daysInMonth;day++){
+const card=document.createElement('div');
+card.className='day-card'+(day===today?' today':'');
+card.innerHTML=`<div class="day">${weekDays[new Date(year,month,day).getDay()]}</div><div class="date">${day}</div><div class="content-preview">${getContentTip(day)}</div><div class="platform-icons">${getPlatforms(day)}</div>`;
+grid.appendChild(card);
+}
+}
+
+function getContentTip(day){const tips=['Showcase a listing','Share market data','Client testimonial','Neighborhood feature','Open house promo','Home tip','Personal post','Community event','Price change alert','Just sold announcement','Local business love','Behind the scenes','FAQ about buying','FAQ about selling','Financing tip','Relocation guide','Seasonal checklist','Holiday content','Team introduction','Office culture','Industry news','Listing video','Buyer consultation','Seller consultation','Market forecast','Renovation idea','Curb appeal tip','Staging advice','Home warranty','Thank you post','Month in review'];return tips[(day-1)%tips.length];}
+
+function getPlatforms(day){const platforms=['📸','📧','📸👥','📸','👥📧','📸📧','📸👥','📧','📸','👥','📸','📧📸','👥','📸','📧','📸👥','📸','📧','👥📸','📸','📧👥','📸','📸📧','👥','📸','📧','📸👥','📸','📧','📸👥','📸'];return platforms[(day-1)%platforms.length];}
+
+function showIdeas(category){
+const container=document.getElementById('ideasContainer');
+const ideas=contentIdeas[category]||[];
+container.innerHTML=`<div class="idea-grid">${ideas.map((idea,i)=>`<div class="idea-card"><div class="cat">${category.toUpperCase()} Idea ${i+1}</div><h3>${idea}</h3><p>Use ViewNowAI to generate the actual post in 30 seconds.</p></div>`).join('')}</div>`;
+}
+
+buildCalendar();
+</script>
+</body>
+</html>
