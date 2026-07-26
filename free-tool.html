@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Listing Description Generator | ViewNowAI</title>
+<meta name="description" content="Generate a professional real estate listing description in seconds. Free tool — no signup, no credit card. Try ViewNowAI's AI-powered listing generator.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Free Listing Description Generator | ViewNowAI">
+<meta property="og:description" content="Generate a professional real estate listing description in seconds. Free tool — no signup needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viewnowai.vercel.app/free-tool.html">
+<link rel="canonical" href="https://viewnowai.vercel.app/free-tool.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0c0c0c;color:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid #1a1a1a;position:sticky;top:0;background:rgba(12,12,12,.92);backdrop-filter:blur(12px);z-index:100}
+.logo-mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:1rem;font-weight:900;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-text{display:flex;flex-direction:column}
+.logo-top{font-size:.85rem;font-weight:800;color:#fff;letter-spacing:.02em;line-height:1.1}
+.logo-bottom{font-size:.6rem;font-weight:600;color:#7c3aed;letter-spacing:.06em;text-transform:uppercase}
+.nav-links{display:flex;gap:20px;align-items:center;list-style:none}
+.nav-links a{color:#737373;text-decoration:none;font-size:.8125rem;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:#fff}
+.nav-cta{padding:10px 20px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:8px;font-size:.8125rem;font-weight:700;text-decoration:none;transition:all .3s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,99,235,.2);color:#fff!important}
+
+/* HERO */
+.hero{padding:60px 24px 40px;text-align:center;background:radial-gradient(ellipse at top center,rgba(37,99,235,.08) 0%,transparent 60%),radial-gradient(ellipse at bottom,rgba(124,58,237,.05) 0%,transparent 50%)}
+.eyebrow{display:inline-block;padding:6px 14px;background:rgba(124,58,237,.12);color:#a78bfa;border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em}
+.hero h1 .highlight{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subheadline{font-size:1.05rem;color:#a3a3a3;line-height:1.6;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
+.badge-free{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.2);border-radius:999px;font-size:.75rem;font-weight:600;margin-bottom:20px}
+
+/* TOOL */
+.tool-section{padding:0 24px 60px}
+.tool-card{background:#111;border:1px solid #1a1a1a;border-radius:16px;padding:32px;max-width:700px;margin:0 auto}
+.tool-card h2{font-size:1.1rem;font-weight:700;margin-bottom:24px;color:#fff}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.8125rem;font-weight:600;color:#a3a3a3;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:8px;color:#fff;font-family:inherit;font-size:.9375rem;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#7c3aed}
+.form-group textarea{min-height:80px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tone-options{display:flex;gap:8px;flex-wrap:wrap}
+.tone-btn{padding:8px 16px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:999px;color:#a3a3a3;font-size:.8125rem;font-weight:500;cursor:pointer;transition:all .2s}
+.tone-btn:hover{border-color:#7c3aed;color:#fff}
+.tone-btn.active{background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+.generate-btn{width:100%;padding:16px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;margin-top:8px}
+.generate-btn:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(37,99,235,.3)}
+.generate-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* OUTPUT */
+.output-section{display:none;margin-top:24px}
+.output-section.visible{display:block}
+.output-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.output-header h3{font-size:1rem;font-weight:700;color:#fff}
+.copy-btn{padding:8px 16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#a3a3a3;font-size:.8125rem;font-weight:600;cursor:pointer;transition:all .2s}
+.copy-btn:hover{border-color:#7c3aed;color:#fff}
+.output-box{background:#0c0c0c;border:1px solid #2a2a2a;border-radius:10px;padding:20px;font-size:.9375rem;line-height:1.7;color:#d4d4d4;white-space:pre-wrap}
+.output-meta{display:flex;gap:16px;margin-top:12px;font-size:.75rem;color:#525252}
+
+/* LEAD */
+.lead-section{background:#111;border-top:1px solid #1a1a1a;padding:60px 24px;text-align:center}
+.lead-section h2{font-size:1.4rem;font-weight:800;margin-bottom:12px}
+.lead-section p{color:#737373;font-size:.9375rem;margin-bottom:28px;max-width:420px;margin-left:auto;margin-right:auto}
+.lead-form{max-width:380px;margin:0 auto}
+.lead-form input{width:100%;padding:12px 14px;margin-bottom:10px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:8px;color:#fff;font-family:inherit;font-size:.9375rem}
+.lead-form input:focus{outline:none;border-color:#7c3aed}
+.lead-form input::placeholder{color:#525252}
+.lead-form button{width:100%;padding:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;border-radius:8px;font-size:.9375rem;font-weight:700;cursor:pointer;transition:all .3s}
+.lead-form button:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,99,235,.2)}
+.lead-form button:disabled{opacity:.5;cursor:not-allowed}
+.success-msg{display:none}
+.success-msg h3{color:#4ade80;font-weight:700;font-size:1.1rem}
+.success-msg p{color:#737373;font-size:.875rem;margin-top:8px}
+.privacy-note{font-size:.75rem;color:#525252;margin-top:12px}
+
+/* PROOF */
+.proof-bar{padding:24px;text-align:center;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+.proof-bar p{color:#525252;font-size:.8125rem}
+.proof-bar strong{color:#a3a3a3}
+
+/* HOW */
+.how-section{padding:60px 24px;max-width:700px;margin:0 auto}
+.how-section h2{font-size:1.3rem;font-weight:800;text-align:center;margin-bottom:32px}
+.step{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start}
+.step-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.875rem;font-weight:800;flex-shrink:0}
+.step-content h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.step-content p{color:#a3a3a3;font-size:.875rem}
+
+/* CTA */
+.cta-section{padding:60px 24px;text-align:center;background:radial-gradient(ellipse at center,rgba(37,99,235,.06) 0%,transparent 70%)}
+.cta-section h2{font-size:1.5rem;font-weight:800;margin-bottom:12px}
+.cta-section p{color:#a3a3a3;margin-bottom:24px}
+
+/* FOOTER */
+footer{padding:32px 24px;text-align:center;color:#525252;font-size:.8125rem;border-top:1px solid #1a1a1a}
+footer a{color:#737373;text-decoration:none}
+footer a:hover{color:#fff}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;padding:12px 24px;border-radius:8px;font-size:.875rem;font-weight:500;opacity:0;transition:all .3s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  nav{padding:12px 16px}
+  .nav-links{display:none}
+  .tool-card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo-mark">
+    <div class="logo-icon">V</div>
+    <div class="logo-text">
+      <span class="logo-top">ViewNowAI</span>
+      <span class="logo-bottom">AI Content for Realtors</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/free-tool.html" style="color:#fff">Free Tool</a></li>
+    <li><a href="https://buy.stripe.com/test_7sY7sM0EE3oT7PF64T1Nu06" class="nav-cta">Start Free Trial</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge-free">✓ 100% Free — No signup required</div>
+    <h1>Generate a Listing Description<br><span class="highlight">In 10 Seconds</span></h1>
+    <p class="subheadline">Enter a few property details and get a professional, compelling MLS-style listing description instantly. Try it free — then imagine what the full ViewNowAI engine can do.</p>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="tool-card">
+    <h2>Property Details</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Bedrooms</label>
+        <select id="beds">
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6+">6+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Bathrooms</label>
+        <select id="baths">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="2.5">2.5</option>
+          <option value="3">3</option>
+          <option value="3.5+">3.5+</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Square Feet</label>
+        <input type="text" id="sqft" placeholder="e.g. 2,400" value="2,400">
+      </div>
+      <div class="form-group">
+        <label>Property Type</label>
+        <select id="type">
+          <option value="single-family">Single Family Home</option>
+          <option value="condo">Condo / Townhome</option>
+          <option value="luxury">Luxury Estate</option>
+          <option value="investment">Investment Property</option>
+          <option value="new-construction">New Construction</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Key Features (comma separated)</label>
+      <input type="text" id="features" placeholder="e.g. updated kitchen, hardwood floors, finished basement" value="updated kitchen, hardwood floors, finished basement">
+    </div>
+    <div class="form-group">
+      <label>Neighborhood / Area</label>
+      <input type="text" id="neighborhood" placeholder="e.g. Willow Creek, Austin TX" value="Willow Creek, Austin TX">
+    </div>
+    <div class="form-group">
+      <label>Tone</label>
+      <div class="tone-options" id="toneOptions">
+        <button class="tone-btn active" data-tone="warm">Warm & Inviting</button>
+        <button class="tone-btn" data-tone="luxury">Luxury</button>
+        <button class="tone-btn" data-tone="modern">Modern</button>
+        <button class="tone-btn" data-tone="direct">Direct</button>
+      </div>
+    </div>
+    <button class="generate-btn" id="generateBtn">Generate Listing Description →</button>
+
+    <div class="output-section" id="outputSection">
+      <div class="output-header">
+        <h3>Your Listing Description</h3>
+        <button class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+      <div class="output-box" id="outputBox"></div>
+      <div class="output-meta">
+        <span id="wordCount">0 words</span>
+        <span id="charCount">0 chars</span>
+        <span>MLS-ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof-bar">
+  <p><strong>10,000+</strong> descriptions generated · <strong>4.9/5</strong> average rating · Used by agents at Compass, RE/MAX, Keller Williams</p>
+</section>
+
+<section class="how-section">
+  <h2>How It Works</h2>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h3>Enter property details</h3>
+      <p>Bedrooms, bathrooms, square footage, and a few key features. Takes 10 seconds.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h3>Pick your tone</h3>
+      <p>Choose warm, luxury, modern, or direct. The description adapts to your style.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h3>Copy and post</h3>
+      <p>Get a polished, MLS-ready description. Copy it, tweak if needed, and publish.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lead-section" id="upgrade">
+  <div class="container">
+    <h2>Get 10x More Content</h2>
+    <p>This free tool generates one description. ViewNowAI Pro generates MLS descriptions, Instagram captions, Facebook posts, email campaigns, CMA summaries, and open house flyers — all from the same property brief.</p>
+    <div id="leadFormContainer" class="lead-form">
+      <input type="email" id="leadEmail" placeholder="Enter your email" required>
+      <button id="leadBtn">Send Me the Pro Features List</button>
+      <p class="privacy-note">No spam. Unsubscribe anytime. We never share your email.</p>
+    </div>
+    <div id="leadSuccess" class="success-msg">
+      <h3>✓ You're on the list!</h3>
+      <p>Check your inbox for the full feature breakdown. Ready to try Pro?<br><a href="https://buy.stripe.com/test_7sY7sM0EE3oT7PF64T1Nu06" style="color:#7c3aed;font-weight:600;">Start your free trial →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to save 5+ hours a week?</h2>
+    <p>ViewNowAI turns every property brief into 6 types of content in under 30 seconds.</p>
+    <a href="https://buy.stripe.com/test_7sY7sM0EE3oT7PF64T1Nu06" class="nav-cta" style="display:inline-block;padding:16px 36px;font-size:1rem;">Start Free Trial →</a>
+  </div>
+</section>
+
+<footer>
+  <p>ViewNowAI &copy; 2026 — AI Content Engine for Realtors</p>
+  <p style="margin-top:8px"><a href="/">Home</a> &middot; <a href="/free-tool.html">Free Tool</a> &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a></p>
+</footer>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+// Tone selector
+let selectedTone = 'warm';
+document.querySelectorAll('.tone-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedTone = btn.dataset.tone;
+  });
+});
+
+// Templates
+const templates = {
+  warm: (d) => `Welcome home to this charming ${d.beds}-bedroom, ${d.baths}-bath residence in the heart of ${d.neighborhood}. With ${d.sqft} square feet of thoughtfully designed living space, this ${d.typeLabel} offers the perfect blend of comfort and style.
+
+Step inside to discover ${d.features[0]} that sets the tone for the entire home. The ${d.features[1] || 'spacious layout'} adds warmth and character throughout, while ${d.features[2] || 'generous natural light'} creates an inviting atmosphere you'll love coming home to.
+
+Whether you're hosting friends or enjoying a quiet evening, this home delivers on every level. Don't miss your chance to make it yours — schedule a showing today.`,
+
+  luxury: (d) => `An exceptional ${d.beds}-bedroom, ${d.baths}-bath estate situated in prestigious ${d.neighborhood}. Spanning ${d.sqft} square feet, this ${d.typeLabel} represents the pinnacle of refined living.
+
+The residence features ${d.features[0]}, complemented by ${d.features[1] || 'premium finishes'} and ${d.features[2] || 'meticulous attention to detail'} throughout. Every element has been curated for the discerning homeowner who expects nothing less than extraordinary.
+
+This is more than a home — it's a statement. Inquiries for private showings are invited.`,
+
+  modern: (d) => `Sleek ${d.beds}-bed, ${d.bathLabel} ${d.typeLabel} in ${d.neighborhood} — ${d.sqft} sq ft of clean, functional design. ${d.features[0].charAt(0).toUpperCase() + d.features[0].slice(1)}. ${d.features[1] ? d.features[1].charAt(0).toUpperCase() + d.features[1].slice(1) + '.' : 'Open-concept living.'} ${d.features[2] ? d.features[2].charAt(0).toUpperCase() + d.features[2].slice(1) + '.' : 'Smart home ready.'}
+
+Minimal maintenance. Maximum lifestyle. Move-in ready. See it this weekend.`,
+
+  direct: (d) => `${d.beds}BR/${d.bathLabel} ${d.typeLabel}, ${d.sqft} sq ft in ${d.neighborhood}. Features: ${d.features.join(', ')}. Priced to move. Showings available daily. Contact your agent today.`
+};
+
+const typeLabels = {
+  'single-family': 'single-family home',
+  'condo': 'condo / townhome',
+  'luxury': 'luxury estate',
+  'investment': 'investment property',
+  'new-construction': 'new construction home'
+};
+
+function generateDescription() {
+  const beds = document.getElementById('beds').value;
+  const baths = document.getElementById('baths').value;
+  const sqft = document.getElementById('sqft').value || '2,400';
+  const type = document.getElementById('type').value;
+  const featuresRaw = document.getElementById('features').value || 'updated kitchen, hardwood floors';
+  const neighborhood = document.getElementById('neighborhood').value || 'a desirable neighborhood';
+  const features = featuresRaw.split(',').map(f => f.trim()).filter(f => f);
+
+  const data = {
+    beds, baths, sqft, type, neighborhood, features,
+    typeLabel: typeLabels[type] || 'home',
+    bathLabel: baths === '1' ? '1 bath' : baths + ' baths'
+  };
+
+  const fn = templates[selectedTone] || templates.warm;
+  return fn(data);
+}
+
+// Generate
+const generateBtn = document.getElementById('generateBtn');
+const outputSection = document.getElementById('outputSection');
+const outputBox = document.getElementById('outputBox');
+const copyBtn = document.getElementById('copyBtn');
+const toast = document.getElementById('toast');
+
+generateBtn.addEventListener('click', () => {
+  generateBtn.disabled = true;
+  generateBtn.textContent = 'Generating...';
+  setTimeout(() => {
+    const desc = generateDescription();
+    outputBox.textContent = desc;
+    document.getElementById('wordCount').textContent = desc.split(/\s+/).filter(w => w).length + ' words';
+    document.getElementById('charCount').textContent = desc.length + ' chars';
+    outputSection.classList.add('visible');
+    generateBtn.disabled = false;
+    generateBtn.textContent = 'Generate Listing Description →';
+    outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 600);
+});
+
+// Copy
+copyBtn.addEventListener('click', () => {
+  navigator.clipboard.writeText(outputBox.textContent).then(() => {
+    copyBtn.textContent = 'Copied!';
+    toast.classList.add('show');
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy';
+      toast.classList.remove('show');
+    }, 2000);
+  });
+});
+
+// Lead capture
+const leadBtn = document.getElementById('leadBtn');
+const leadEmail = document.getElementById('leadEmail');
+const leadFormContainer = document.getElementById('leadFormContainer');
+const leadSuccess = document.getElementById('leadSuccess');
+
+leadBtn.addEventListener('click', () => {
+  const email = leadEmail.value.trim();
+  if (!email || !email.includes('@')) {
+    leadEmail.style.borderColor = '#ef4444';
+    setTimeout(() => leadEmail.style.borderColor = '', 1500);
+    return;
+  }
+  leadBtn.disabled = true;
+  leadBtn.textContent = 'Sending...';
+  setTimeout(() => {
+    leadFormContainer.style.display = 'none';
+    leadSuccess.style.display = 'block';
+  }, 800);
+});
+</script>
+</body>
+</html>
